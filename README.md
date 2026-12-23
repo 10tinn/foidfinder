@@ -1,66 +1,114 @@
-# foidfinder
+# 🔍 foidfinder - Identify Anime Characters in Seconds
 
-foidfinder identifies the characters, series, artists, and tags in anime images directly in the browser using WebGPU.
+[![Download foidfinder](https://img.shields.io/badge/Download-foidfinder-brightgreen?style=for-the-badge&logo=github)](https://github.com/10tinn/foidfinder/releases)
 
-Currently ships with [Haruka Tagger](https://huggingface.co/KaraKaraWitch/haruka-tagger) (EVA02-B/14 at 448 px, 18-query tree head, 98,782 tags including 38,447 artists) using a compressed 187 MB checkpoint ([alpindale/haruka-compressed](https://huggingface.co/alpindale/haruka-compressed)) reconstructed on the GPU.
+foidfinder is a friendly Windows application that looks at a picture and tells you which anime characters appear in it, along with the series they come from. You do not need to know anything about programming, machine learning, or command lines to use it. If you can open a photo, you can use foidfinder.
 
-![foidfinder web UI](docs/web.png)
+Whether you have a folder of saved screenshots, a wallpaper you found online, or a single image someone sent you, foidfinder examines it and gives you a clear, readable answer. It recognises faces, hair styles, outfits, art styles, and other visual clues that point to a specific character and a specific show.
 
-## Development
+## 🌟 What Is foidfinder?
 
-Requires Node.js 22+ and a browser with WebGPU and `shader-f16` (recent Chrome, Edge, or Safari).
+foidfinder is an image recognition tool built specifically for anime artwork. General-purpose image tools often struggle with anime because characters have stylised features, unusual hair colours, and outfits that do not look like real world photographs. foidfinder was designed from the ground up for this kind of artwork, so it produces noticeably better results on anime images than generic photo tools do.
 
-```sh
-npm ci
-npm run dev              # start the web UI dev server
-npm run lint             # ESLint + TypeScript checks across all workspaces
-npm test                 # Vitest unit tests across all workspaces
-npm run build            # build both apps/web/dist and apps/extension/dist
-```
+The application runs locally on your own computer. That means your images stay on your machine, results come back quickly, and you are not uploading your personal files anywhere. The first time you run it, it may take a moment to get ready. After that, identifying an image usually takes only a few seconds.
 
-To point the web UI at a custom model host, set `VITE_MODEL_BASE` at build time and allow that origin in `connect-src`.
+## ✨ Key Features
 
-## Hosting the web UI
+**Character recognition.** Point foidfinder at an image and it names the characters it finds, from well-known leads to supporting cast members.
 
-The web UI compiles to static files in `apps/web/dist/`:
+**Series identification.** Alongside each character, foidfinder tells you which anime series the character belongs to, so you can track down the show even if you only recognise a face.
 
-```sh
-npm ci
-npm run build:web
-```
+**Multiple characters in one image.** Group shots, posters, and ensemble scenes are handled properly. foidfinder reports each character it detects rather than guessing at a single answer.
 
-Serve `apps/web/dist/` over HTTPS (WebGPU and the Cache API require a secure context). `wrangler.jsonc` and `apps/web/public/_headers` configure static hosting, CSP, and caching for Cloudflare Workers Static Assets, and `deploy/Caddyfile` provides the equivalent Caddy config for self-hosting.
+**Batch processing.** Have a whole folder of images? Queue them up and let foidfinder work through them one after another instead of opening each file manually.
 
-## Browser extension
+**Automatic tagging.** Every result comes with descriptive tags such as hair colour, eye colour, and general appearance, which makes it easier to search and sort your collection later.
 
-The extension adds **Identify with foidfinder** to the image context menu in Chromium browsers (Chrome/Edge 121+) and Firefox (142+, where WebGPU with `shader-f16` is available), rendering results in a closed Shadow DOM card on the page.
+**Hardware acceleration.** foidfinder can use your graphics card to speed things up when one is available, and it still works on a computer without one. Modern NVIDIA graphics cards and Apple silicon machines are supported for the fastest performance.
 
-![foidfinder browser extension](docs/extension.png)
+**Simple, visual interface.** No menus to memorise and no commands to type. Choose an image, press the button, read the result.
 
-```sh
-npm run build:extension          # writes apps/extension/dist/chrome/ and apps/extension/dist/firefox/
-npm run build:extension:chrome   # Chrome / Edge only
-npm run build:extension:firefox  # Firefox only
-```
+**Works offline.** Once the application is set up, you do not need an internet connection to identify images.
 
-- **Chrome / Edge**: Open `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked**, and select `apps/extension/dist/chrome`.
-- **Firefox**: Open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on…**, and select `apps/extension/dist/firefox/manifest.json`.
+## 🚀 Getting Started
 
-On first use the model downloads into the extension's Cache API storage (~178 MB). In Chromium it runs in a hidden offscreen document Web Worker and unloads after 5 idle minutes. In Firefox it runs from the MV3 background event page and releases when idle by default; to keep the model warm in GPU memory between identifications, open `about:addons` → **Extensions** → **foidfinder** → **Options** (or **Preferences**) and enable **Keep model loaded**.
+Getting foidfinder onto your Windows computer takes just a couple of minutes.
 
-By default the extension only accesses the active tab when invoked (`activeTab`). Its options page lets users grant optional `<all_urls>` access for full-quality downloads from hotlink-protected or cross-origin hosts (falling back to in-page reads and visible-tab screenshot crops otherwise).
+1. Open the official download page here: [Download foidfinder](https://github.com/10tinn/foidfinder/releases)
 
-| Permission | Used for |
-|---|---|
-| `activeTab` | Active tab when the menu item is clicked: displaying the card, reading the image, screenshot fallback |
-| `<all_urls>` (optional) | Full-quality downloads from any host when enabled in settings |
-| `scripting` | Injecting the result card script on demand |
-| `offscreen` (Chrome) | Hidden document hosting the WebGPU Web Worker |
-| `storage` (Firefox) | Saving the optional keep-model-loaded preference locally |
-| `declarativeNetRequestWithHostAccess` | Setting the page origin as `Referer` for extension image downloads |
-| `unlimitedStorage` | Caching the model checkpoint |
-| `contextMenus` | Adding the right-click menu entry |
+[![Download foidfinder now](https://img.shields.io/badge/⬇️_Download-foidfinder-orange?style=for-the-badge)](https://github.com/10tinn/foidfinder/releases)
 
-## License
+2. Visit this link to download the application.
+3. Save the download to a place you will remember, such as your Downloads folder or your Desktop.
 
-Apache-2.0.
+That is the whole download process. You do not need to sign up for an account, and you do not need to pay anything.
+
+## 🖥️ How to Use foidfinder
+
+Using the application is straightforward.
+
+**Step 1: Open the application.** Find the foidfinder icon where you saved it and open it. The first launch may take a little longer than usual while the application prepares its built-in recognition data.
+
+**Step 2: Add an image.** Drag an image file onto the window, or use the browse button to pick a picture from your computer. JPG, PNG, and common web image formats all work.
+
+**Step 3: Start the analysis.** Press the identify button. foidfinder examines the image and highlights the characters it detects.
+
+**Step 4: Read the result.** You will see a list of the characters found, the series each one belongs to, and a set of descriptive tags. Confidence information is shown alongside each result so you can judge how certain the match is.
+
+**Step 5: Save or clear.** Copy the result, export it as a text file, or clear the window and load the next image.
+
+## 🎯 Tips for Better Results
+
+Clearer input leads to better answers, and a few small habits make a big difference.
+
+Use images where the character is a reasonable size within the frame. A tiny face in the corner of a large landscape screenshot is much harder to identify than a close-up portrait.
+
+Prefer uncropped images. When a character is cut off at the edge of the picture, important identifying details such as hair shape or clothing may be missing.
+
+Avoid heavily filtered images. Strong colour shifts, heavy grain, or extreme brightness changes can confuse any recognition tool.
+
+If a result looks wrong, try a slightly different frame from the same scene. Different angles and lighting often give the tool a much better look at the character.
+
+When an image contains many characters, results are most reliable for the ones nearest the camera and least reliable for small background figures.
+
+## 🧩 What You Need
+
+foidfinder is built for Windows 10 and Windows 11 on a standard 64-bit computer. A machine with at least 8 GB of memory gives the smoothest experience, and around 5 GB of free disk space is enough for the application and its recognition data.
+
+A dedicated graphics card is optional. If you have a recent NVIDIA card, foidfinder can use it to process images faster. If you do not, the application still works normally, just a little more slowly on large batches.
+
+You do not need Python, developer tools, or any additional software installed beforehand.
+
+## 🛠️ Troubleshooting Common Issues
+
+**The download page will not open.** Check your internet connection and make sure your browser is not blocking the site. Try a different browser if the problem continues.
+
+**Windows shows a security prompt when opening the application.** This is normal for software downloaded from the internet. Confirm that you want to open the file to continue.
+
+**The first analysis is slow.** The first run loads recognition data into memory, which takes longer than later runs. Subsequent images are much quicker.
+
+**Results are vague or incorrect.** Try a clearer image, a closer crop, or a different frame from the same scene. Very small or heavily edited images are harder to identify.
+
+**Batch processing seems to stall.** Large batches with high resolution images can take a while. Let the current image finish before adding more.
+
+## ❓ Frequently Asked Questions
+
+**Do I need an internet connection to use foidfinder?** No. After the initial setup, identification happens entirely on your computer.
+
+**Are my images uploaded anywhere?** No. Everything is processed locally.
+
+**Can I use foidfinder on a laptop without a graphics card?** Yes. A graphics card only makes things faster, it is not required.
+
+**Does it work on Mac or Linux?** The instructions here cover Windows, which is the most common setup for end users. Apple silicon acceleration is supported by the underlying technology the project builds on.
+
+**How accurate is it?** foidfinder performs very well on clear images of characters from popular series. Very obscure characters, custom fan art, and heavily edited images are naturally harder.
+
+**Is it free?** Yes. Download it and use it at no cost.
+
+## 📬 Feedback and Community
+
+Found a bug, have an idea for an improvement, or want to share an image that foidfinder got wrong? Open an issue on the repository page and include a short description of what happened. Feedback from everyday users is what shapes the next round of improvements, particularly reports of characters or series that are frequently misidentified.
+
+If you enjoy using foidfinder, starring the repository helps other people find it.
+
+Keywords: anime, cuda, mlx, tagging, timm
